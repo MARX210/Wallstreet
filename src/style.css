@@ -82,10 +82,11 @@ a{color:inherit}
 .menu a{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:700}
 @media(min-width:900px){.nav{display:flex}.burger{display:none}}
 .ticker{background:#0a0705;border-bottom:1px solid #2a1d14;overflow:hidden;white-space:nowrap}
-.ticker .run{display:inline-flex;gap:38px;padding:9px 0;animation:run 32s linear infinite}
-.ticker span{font:500 11.5px "JetBrains Mono",monospace;letter-spacing:.22em;text-transform:uppercase;color:#ffb46b;text-shadow:0 0 8px rgba(245,145,58,.8)}
+.ticker .run{display:inline-flex;padding:9px 0}
+.ticker span{font:500 11.5px "JetBrains Mono",monospace;letter-spacing:.22em;text-transform:uppercase;color:#ffb46b;text-shadow:0 0 8px rgba(245,145,58,.8);padding-right:38px}
 .ticker span::before{content:"◆ ";color:#7a4a25;text-shadow:none}
-@keyframes run{to{transform:translateX(-50%)}}
+@keyframes run{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.run{will-change:transform;backface-visibility:hidden}.run.on{animation:run var(--dur,30s) linear infinite}.run.pausa{animation-play-state:paused}
 
 .wallsec{position:relative;padding:22px max(5vw,14px) 40px;background:radial-gradient(90% 26% at 50% 0,rgba(255,170,90,.12),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .8 0 0 0 0 .6 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(#1b1410,#120d0a)}
 .ceil{display:flex;justify-content:space-around;margin:-22px 0 18px;height:14px}
